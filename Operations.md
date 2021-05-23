@@ -13,9 +13,9 @@ A sequence consists just of a sequence of numbers. Currently, the difference bet
 
 Note that it is mandatory to provide the type of sequence. Sequences also acknowledge the following arguments which are also mandatory:
 
-* nbitems: number of items in the sequence
-* geq: forces all numbers in the sequence to be strictly greater or equal than this lower bound
-* leq: forces all numbers in the sequence to be strictly less or equal than this upper bound
+* `nbitems`: number of items in the sequence
+* `geq`: forces all numbers in the sequence to be strictly greater or equal than this lower bound
+* `leq`: forces all numbers in the sequence to be strictly less or equal than this upper bound
 
 The values of these arguments can be given either as strings, int or float numbers.
 
