@@ -1,5 +1,3 @@
-# Operations
-
 This page describes the different operations implemented, their types (if any are implemented) and the arguments they acknowledge
 
 ## Sequence
