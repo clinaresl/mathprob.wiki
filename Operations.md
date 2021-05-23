@@ -25,5 +25,24 @@ For example:
 
 generates a sequence of 5 numbers, all greater or equal than 0 and lower or equal than 9, showing both the first and last number.
 
+No optional parameters are honoured.
 
 ## Divisions
+
+A division consists overall of three components: the dividend, divisor and the quotient. Currently, `mathprob` generates instances with any remainder. All arguments are given below and they are mandatory:
+
+* `nbdvdigits`: number of digits of the dividend
+* `nbdrdigits`: number of digits of the divisor
+* `nbqdigits`: number of digits of the quotient
+
+In particular, the ability to generate instances with a different number of digits in the quotient serves to finely tune the difficulty of each problem. 
+
+For example, 
+
+```sh
+{{.Division (dict "nbdvdigits" 2 "nbdrdigits" 1 "nbqdigits" 1)}}
+```
+
+generates an instance where the divisor has two digits, and both the divisor and the quotient have only one digit (e.g., 65 divided by 8).
+
+No optional parameters are honoured
