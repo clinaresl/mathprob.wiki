@@ -1,5 +1,31 @@
 This page describes the different operations implemented, their types (if any are implemented) and the arguments they acknowledge
 
+## Basic operations
+
+A basic operation consists of the summation/multiplication/subtraction or division of at least two operands. There are two different types of basic operations:
+
+* Type 0: all operands are given and the student has to provide the right answer
+* Type 1: one operand is missing but the result is visible. The student has to guess the value of the missing operand
+
+Note that it is mandatory to provide the type of basic operation. Basic operations also acknowledge the following arguments which are mandatory:
+
+* `operator`: one and only one among `+`, `-`, `*` or `/`
+* `nboperands`: number of operands in the basic operation
+* `nbdigitsop`: number of digits of the operands
+* `nbdigitsrslt`: number of digits of the result
+
+The values of these arguments can be given either as strings, int or float numbers, but the first one which is necessarily a string.
+
+For example:
+
+```sh
+{{.BasicOperation (dict "type" 0 "operator" "+" "nboperands" 3 "nbdigitsop" 2 "nbdigitsrslt" 3)}}
+```
+
+generates a sum of three numbers in the range (9, 100) whose result is in the range (99, 1000), where the student has to compute the value of the summation.
+
+No optional parameters are honoured.
+
 ## Sequence
 
 A sequence consists just of a sequence of numbers. Currently, the difference between two adjacent numbers is always equal to 1. There are four different types of sequences:
