@@ -70,8 +70,8 @@ for example,
 ```
 
 generates a couple of multiplication tables of both types. The first one
-randomly picks up a constant *factor* in the interval $[1, 10)$ and the second
-between the interval $[10, 100)$.
+randomly picks up a constant *factor* in the interval *[1, 10)* and the second
+between the interval *[10, 100)*.
 
 The optional parameters are shown below:
 
@@ -88,7 +88,7 @@ For example,
 ```
 
 generates a single multiplication table which multiplies a constant *factor*
-with two digits by the numbers in the range $[5, 10]$ where all multiplications
+with two digits by the numbers in the range *[5, 10]* where all multiplications
 are shuffled.
 
 ## Sequence
