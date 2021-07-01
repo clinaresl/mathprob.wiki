@@ -26,6 +26,71 @@ generates a sum of three numbers in the range (9, 100) whose result is in the ra
 
 No optional parameters are honoured.
 
+## Divisions
+
+A division consists overall of three components: the dividend, divisor and the quotient. Currently, `mathprob` generates instances with any remainder. All arguments are given below and they are mandatory:
+
+* `nbdvdigits`: number of digits of the dividend
+* `nbdrdigits`: number of digits of the divisor
+* `nbqdigits`: number of digits of the quotient
+
+In particular, the ability to generate instances with a different number of digits in the quotient serves to finely tune the difficulty of each problem. 
+
+For example, 
+
+```sh
+{{.Division (dict "nbdvdigits" 2 "nbdrdigits" 1 "nbqdigits" 1)}}
+```
+
+generates an instance where the divisor has two digits, and both the divisor and the quotient have only one digit (e.g., 65 divided by 8).
+
+No optional parameters are honoured
+
+## Multiplication tables
+
+A multiplication table consists of a number of rows where a constant *factor* is
+multiplied by a sequence of numbers in the range [*geq*, *leq*] which typically
+take the values 1 and 10 respectively. There are two different types of
+multiplication tables:
+
+* Type 0: the student has to guess the result of the multiplication, e.g. `3x2=?`
+* Type 1: the student has to guess the value of one operand (either the constant
+  *factor* or the other ), e.g., `3x?=6`
+
+Note that it is mandatory to provide the type of multiplication table. Other
+mandatory arguments are listed below:
+
+* `nbdigits`: number of digits of the constant *factor* which is randomly chosen
+
+for example, 
+
+```sh
+    {{.MultiplicationTable (dict "type" 0 "nbdigits" 1)}}
+    {{.MultiplicationTable (dict "type" 1 "nbdigits" 2)}}
+```
+
+generates a couple of multiplication tables of both types. The first one
+randomly picks up a constant *factor* in the interval $[1, 10)$ and the second
+between the interval $[10, 100)$.
+
+The optional parameters are shown below:
+
+* `geq`: lower bound of the sequence of numbers that multiply the constant *factor*. By default, 1.
+* `leq`: upper bound of the sequence of numbers that multiply the constant *factor* By default, 10.
+* `inv`: if given the value 'true', `mathprob` randomly reverses the natural order of each multiplication. By default `false`.
+* `sorted`: if given the value `false`, `mathprob` shuffles all multiplications.
+  By default, `true`.
+  
+For example, 
+
+```sh
+    {{.MultiplicationTable (dict "type" 1 "nbdigits" 2 "geq" 5 "leq" 10 "sorted" "false")}}
+```
+
+generates a single multiplication table which multiplies a constant *factor*
+with two digits by the numbers in the range $[5, 10]$ where all multiplications
+are shuffled.
+
 ## Sequence
 
 A sequence consists just of a sequence of numbers. Currently, the difference between two adjacent numbers is always equal to 1. There are four different types of sequences:
@@ -53,22 +118,3 @@ generates a sequence of 5 numbers, all greater or equal than 0 and lower or equa
 
 No optional parameters are honoured.
 
-## Divisions
-
-A division consists overall of three components: the dividend, divisor and the quotient. Currently, `mathprob` generates instances with any remainder. All arguments are given below and they are mandatory:
-
-* `nbdvdigits`: number of digits of the dividend
-* `nbdrdigits`: number of digits of the divisor
-* `nbqdigits`: number of digits of the quotient
-
-In particular, the ability to generate instances with a different number of digits in the quotient serves to finely tune the difficulty of each problem. 
-
-For example, 
-
-```sh
-{{.Division (dict "nbdvdigits" 2 "nbdrdigits" 1 "nbqdigits" 1)}}
-```
-
-generates an instance where the divisor has two digits, and both the divisor and the quotient have only one digit (e.g., 65 divided by 8).
-
-No optional parameters are honoured
